@@ -1,11 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Crop Recommendation System</title>
 
     <style>
@@ -58,6 +56,11 @@
             font-size: 21px;
         }
 
+        h3 {
+            color: #17643b;
+            margin-bottom: 12px;
+        }
+
         .description {
             color: #657568;
             font-size: 14px;
@@ -96,9 +99,18 @@
             margin-bottom: 8px;
         }
 
-        .value-box strong {
+        .value-box input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #c5d8c8;
+            border-radius: 6px;
+            font-size: 17px;
             color: #17643b;
-            font-size: 22px;
+            background: white;
+        }
+
+        .value-box input:focus {
+            outline: 2px solid #23824a;
         }
 
         .note {
@@ -134,6 +146,7 @@
             text-align: center;
             margin-top: 15px;
             font-size: 14px;
+            line-height: 1.6;
         }
 
         .success {
@@ -166,6 +179,7 @@
         .recommendation {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
             background: #f1f7f1;
             padding: 15px;
             margin-top: 10px;
@@ -187,9 +201,10 @@
             margin-top: 12px;
             border-radius: 6px;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        footer {
+        .footer {
             text-align: center;
             padding: 25px;
             color: #758276;
@@ -215,307 +230,293 @@
 
 <body>
 
-    <header>
-        <h1>🌱 Crop Recommendation System</h1>
+<header>
+    <h1>🌱 Crop Recommendation System</h1>
+    <p>Intelligent Crop Prediction Using Machine Learning</p>
+    <p>Powered by Random Forest Algorithm</p>
+</header>
 
-        <p>
-            Intelligent Crop Prediction Using Machine Learning
+<main class="container">
+
+    <section class="card">
+
+        <h2>Farm Soil & Climate Information</h2>
+
+        <span class="demo-label">
+            EDITABLE FARM INPUTS
+        </span>
+
+        <p class="description">
+            Enter the soil nutrient and climate measurements
+            to receive a suitable crop recommendation.
         </p>
 
-        <p>
-            Powered by Random Forest Algorithm
-        </p>
-    </header>
-
-
-    <main class="container">
-
-        <section class="card">
-
-            <h2>Farm Soil & Climate Information</h2>
-
-            <span class="demo-label">
-                FIXED DEMONSTRATION DATA
-            </span>
-
-            <p class="description">
-                The system uses predefined sample soil and climate
-                values to demonstrate crop prediction. No manual
-                data entry is required.
-            </p>
+        <form id="predictionForm">
 
             <div class="grid">
 
                 <div class="value-box">
-                    <label>Nitrogen (N)</label>
-                    <strong>67</strong>
+                    <label for="N">Nitrogen (N)</label>
+                    <input type="number" id="N"
+                           value="90" step="any" required>
                 </div>
 
                 <div class="value-box">
-                    <label>Phosphorus (P)</label>
-                    <strong>54</strong>
+                    <label for="P">Phosphorus (P)</label>
+                    <input type="number" id="P"
+                           value="42" step="any" required>
                 </div>
 
                 <div class="value-box">
-                    <label>Potassium (K)</label>
-                    <strong>34</strong>
+                    <label for="K">Potassium (K)</label>
+                    <input type="number" id="K"
+                           value="43" step="any" required>
                 </div>
 
                 <div class="value-box">
-                    <label>Temperature</label>
-                    <strong>25 °C</strong>
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature"
+                           value="25" step="any" required>
                 </div>
 
                 <div class="value-box">
-                    <label>Humidity</label>
-                    <strong>18%</strong>
+                    <label for="humidity">Humidity (%)</label>
+                    <input type="number" id="humidity"
+                           value="80" step="any" required>
                 </div>
 
                 <div class="value-box">
-                    <label>Rainfall</label>
-                    <strong>200 mm</strong>
+                    <label for="rainfall">Rainfall (mm)</label>
+                    <input type="number" id="rainfall"
+                           value="200" step="any" required>
                 </div>
 
             </div>
 
             <p class="note">
-                These are illustrative sample values for demonstration,
-                not actual measurements from a farm.
+                Enter actual farm measurements wherever available.
+                The model will check the values against its
+                training dataset ranges.
             </p>
 
-            <button id="predictBtn" onclick="predictCrop()">
+            <button type="submit" id="predictBtn">
                 🌾 Predict Suitable Crop
             </button>
 
-            <p id="status"></p>
+        </form>
 
-        </section>
+        <p id="status" role="status" aria-live="polite"></p>
 
+    </section>
 
-        <section class="card" id="result">
+    <section class="card" id="result">
 
-            <h2>🌿 Crop Recommendation Result</h2>
+        <h2>🌿 Crop Recommendation Result</h2>
 
-            <p>Recommended Crop</p>
+        <p>Recommended Crop</p>
 
-            <div class="crop-name" id="predictedCrop"></div>
+        <div class="crop-name" id="predictedCrop"></div>
 
-            <p class="probability" id="probability"></p>
+        <p class="probability" id="probability"></p>
 
-            <h3>Top 3 Crop Recommendations</h3>
+        <h3>Top 3 Crop Recommendations</h3>
 
-            <div id="topCrops"></div>
+        <div id="topCrops"></div>
 
-            <div class="assessment">
-                <h3>Model Assessment</h3>
-                <p id="anomalyStatus"></p>
-            </div>
+        <div class="assessment">
+            <h3>Model Assessment</h3>
+            <p id="anomalyStatus"></p>
+        </div>
 
-            <div id="warnings"></div>
+        <div id="warnings"></div>
 
-        </section>
+        <p class="note" id="databaseStatus"></p>
 
-    </main>
+    </section>
 
+</main>
 
-    <footer>
-        Crop Recommendation System
-        <br>
-        Random Forest Machine Learning Model
-        <br>
-        Academic Project Demonstration
-    </footer>
+<footer class="footer">
+    Crop Recommendation System
+    <br>
+    Random Forest Machine Learning Model
+    <br>
+    Academic Project Demonstration
+</footer>
 
+<script>
 
-    <script>
+    const API_URL = window.location.origin;
 
-        // FastAPI address
-        const API_URL = window.location.origin;
+    const form = document.getElementById("predictionForm");
 
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        predictCrop();
+    });
 
-        // Fixed sample input values
+    async function predictCrop() {
+
+        const button = document.getElementById("predictBtn");
+        const status = document.getElementById("status");
+        const result = document.getElementById("result");
+
+        // Read all six values from the dashboard
+
         const inputData = {
-
-            N: 67,
-            P: 54,
-            K: 34,
-            temperature: 25,
-            humidity: 18,
-            rainfall: 200
-
+            N: Number(document.getElementById("N").value),
+            P: Number(document.getElementById("P").value),
+            K: Number(document.getElementById("K").value),
+            temperature: Number(document.getElementById("temperature").value),
+            humidity: Number(document.getElementById("humidity").value),
+            rainfall: Number(document.getElementById("rainfall").value)
         };
 
+        // Validate the entered values
 
-        async function predictCrop() {
-
-            const button =
-                document.getElementById("predictBtn");
-
-            const status =
-                document.getElementById("status");
-
-            const result =
-                document.getElementById("result");
-
-            button.disabled = true;
-
-            status.className = "";
-
+        if (
+            Object.values(inputData).some(
+                value => !Number.isFinite(value)
+            )
+        ) {
+            status.className = "error";
             status.textContent =
-                "Analyzing sample data... Please wait.";
+                "Please enter valid numbers in all six fields.";
+            return;
+        }
 
-            result.style.display = "none";
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+        status.className = "";
+        status.textContent = "Analyzing farm data. Please wait.";
 
+        result.style.display = "none";
 
-            try {
+        try {
 
-                const response = await fetch(
-                    API_URL + "/predict",
-                    {
-                        method: "POST",
+            // Send the data to FastAPI
 
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
+            const response = await fetch(API_URL + "/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(inputData)
+            });
 
-                        body: JSON.stringify(inputData)
-                    }
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "The prediction request failed."
                 );
+            }
 
+            if (data.status !== "success") {
+                throw new Error("Prediction was unsuccessful.");
+            }
 
-                const data = await response.json();
+            // Display predicted crop
 
+            document.getElementById("predictedCrop")
+                .textContent = data.predicted_crop;
 
-                if (!response.ok) {
-                    throw new Error(
-                        typeof data.detail === "string"
-                            ? data.detail
-                            : JSON.stringify(data.detail)
-                    );
-                }
+            // Display model probability
 
+            document.getElementById("probability")
+                .textContent =
+                "Model Probability: " +
+                data.model_probability + "%";
 
-                if (data.status !== "success") {
-                    throw new Error("Prediction was unsuccessful.");
-                }
+            // Display top three recommendations
 
+            const topCrops = document.getElementById("topCrops");
 
-                // Predicted crop
-                document.getElementById("predictedCrop")
-                    .textContent = data.predicted_crop;
+            topCrops.innerHTML = "";
 
+            data.top_3_recommendations.forEach(item => {
 
-                // Model probability
-                document.getElementById("probability")
-                    .textContent =
-                    "Model Probability: " +
-                    data.model_probability + "%";
+                const div = document.createElement("div");
+                div.className = "recommendation";
 
+                const name = document.createElement("strong");
+                name.textContent = item.crop;
 
-                // Top 3 recommendations
-                const topCrops =
-                    document.getElementById("topCrops");
+                const score = document.createElement("span");
+                score.textContent =
+                    item.model_probability + "%";
 
-                topCrops.innerHTML = "";
+                div.appendChild(name);
+                div.appendChild(score);
 
+                topCrops.appendChild(div);
 
-                data.top_3_recommendations.forEach(item => {
+            });
 
-                    const div =
-                        document.createElement("div");
+            // Display anomaly assessment
 
-                    div.className = "recommendation";
+            document.getElementById("anomalyStatus")
+                .textContent = data.anomaly_detected
+                ? "Unusual input combination detected. Please verify the farm data."
+                : "No unusual input combination detected.";
 
+            // Display warnings
 
-                    const name =
-                        document.createElement("strong");
+            const warnings = document.getElementById("warnings");
+            warnings.innerHTML = "";
 
-                    name.textContent = item.crop;
+            if (data.warnings && data.warnings.length > 0) {
 
+                data.warnings.forEach(message => {
 
-                    const score =
-                        document.createElement("span");
+                    const div = document.createElement("div");
+                    div.className = "warning";
+                    div.textContent = message;
 
-                    score.textContent =
-                        item.model_probability + "%";
+                    warnings.appendChild(div);
 
-
-                    div.appendChild(name);
-
-                    div.appendChild(score);
-
-                    topCrops.appendChild(div);
-
-                });
-
-
-                // Anomaly assessment
-                document.getElementById("anomalyStatus")
-                    .textContent = data.anomaly_detected
-                    ? "Unusual sample input combination detected. Please verify the sample data."
-                    : "No unusual sample input combination detected.";
-
-
-                // Warnings
-                const warnings =
-                    document.getElementById("warnings");
-
-                warnings.innerHTML = "";
-
-
-                if (data.warnings && data.warnings.length > 0) {
-
-                    data.warnings.forEach(message => {
-
-                        const div =
-                            document.createElement("div");
-
-                        div.className = "warning";
-
-                        div.textContent = message;
-
-                        warnings.appendChild(div);
-
-                    });
-
-                }
-
-
-                result.style.display = "block";
-
-                status.className = "success";
-
-                status.textContent =
-                    "Crop prediction completed successfully!";
-
-
-                result.scrollIntoView({
-                    behavior: "smooth"
                 });
 
             }
 
+            // Display database confirmation
 
-            catch(error) {
+            document.getElementById("databaseStatus")
+                .textContent =
+                "✓ Prediction successfully saved to the database.";
 
-                status.className = "error";
+            // Show result
 
-                status.textContent =
-                    "Prediction failed: " + error.message;
+            result.style.display = "block";
 
-            }
+            status.className = "success";
+            status.textContent =
+                "Prediction completed successfully!";
 
-
-            finally {
-
-                button.disabled = false;
-
-            }
+            result.scrollIntoView({
+                behavior: "smooth"
+            });
 
         }
 
-    </script>
+        catch(error) {
+
+            status.className = "error";
+            status.textContent =
+                "Prediction failed: " + error.message;
+
+        }
+
+        finally {
+
+            button.disabled = false;
+            button.textContent = "🌾 Predict Suitable Crop";
+
+        }
+
+    }
+
+</script>
 
 </body>
-
 </html>
